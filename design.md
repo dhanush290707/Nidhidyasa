@@ -441,6 +441,59 @@ interface StudyRoadmap {
   milestones: RoadmapMilestone[];
   adaptations: RoadmapAdaptation[];
 }
+
+// User Experience and Error Handling Models
+interface ValidationResult {
+  isValid: boolean;
+  errors: ValidationError[];
+  acceptedValues?: any[];
+}
+
+interface ValidationError {
+  field: string;
+  message: string;
+  code: string;
+}
+
+interface SystemError {
+  errorId: string;
+  type: 'validation' | 'ai_processing' | 'data_persistence' | 'external_service' | 'user_experience';
+  message: string;
+  context: ErrorContext;
+  timestamp: Date;
+}
+
+interface ErrorContext {
+  studentId?: string;
+  sessionId?: string;
+  operation: string;
+  additionalInfo: Record<string, any>;
+}
+
+// Indian Engineering Context Models
+interface IndianEngineeringExample {
+  exampleId: string;
+  context: string;
+  description: string;
+  relevantIndustries: string[];
+  applicableRegions: string[];
+}
+
+interface CurriculumOptions {
+  branches: EngineeringBranch[];
+  semesters: number[];
+  subjects: SubjectOption[];
+  aicteCompliant: boolean;
+}
+
+interface SubjectOption {
+  subjectId: string;
+  name: string;
+  branch: EngineeringBranch;
+  semester: number;
+  isCore: boolean;
+}
+```
 ```
 
 ### Database Schema (DynamoDB)
